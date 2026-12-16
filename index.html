@@ -18,42 +18,8 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: #FDFBF7;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #FFFDF8;
     }
-    #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: linear-gradient(175deg, #FFFDF8 0%, #FEF9C3 100%);
-      transition: opacity 0.35s ease;
-    }
-    #splash.hide { opacity: 0; pointer-events: none; }
-    #splash img {
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      border-radius: 22px;
-      background: #FFF;
-      padding: 6px;
-      box-shadow: 0 12px 26px rgba(185, 28, 28, 0.16);
-    }
-    #splash h1 { font-size: 20px; font-weight: 800; color: #991B1B; letter-spacing: 0.02em; }
-    #splash p { font-size: 12.5px; color: #7C6262; }
-    .spin {
-      width: 22px;
-      height: 22px;
-      border: 3px solid rgba(185, 28, 28, 0.2);
-      border-top-color: #B91C1C;
-      border-radius: 50%;
-      animation: sp 0.75s linear infinite;
-    }
-    @keyframes sp { to { transform: rotate(360deg); } }
     iframe {
       width: 100%;
       height: 100%;
@@ -63,13 +29,6 @@
   </style>
 </head>
 <body>
-  <div id="splash">
-    <img src="icon-192.png" alt="Logo KPA ARPAL">
-    <h1>JEJAK KAS</h1>
-    <p>Komunitas Pecinta Alam Arung Palakka</p>
-    <div class="spin"></div>
-  </div>
-
   <iframe
     id="appFrame"
     src="https://script.google.com/macros/s/AKfycbzj-52YgXOX3uVIKtLqoJ5JlPi6ouatTHGqG4EJwhS8RMIg59IfNEczPxwXxC3gP6IL6A/exec"
@@ -78,15 +37,6 @@
   </iframe>
 
   <script>
-    const frame = document.getElementById('appFrame');
-    const splash = document.getElementById('splash');
-    frame.addEventListener('load', () => {
-      splash.classList.add('hide');
-      setTimeout(() => splash.remove(), 400);
-    });
-    // Fallback jika event load lambat
-    setTimeout(() => { if (splash) splash.classList.add('hide'); }, 5000);
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
